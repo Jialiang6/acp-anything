@@ -1,0 +1,11 @@
+import { test } from "node:test";
+import { createConformanceHandle } from "../../adapters/{{ID}}/conformance.ts";
+
+test(
+  "{{ID}} passes the adapter conformance suite",
+  { skip: "TODO: implement the adapter backend and conformance harness" },
+  async () => {
+    const handle = await createConformanceHandle({});
+    await handle.cleanup();
+  },
+);

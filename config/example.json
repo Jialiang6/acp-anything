@@ -1,0 +1,35 @@
+{
+  "agent": {
+    "command": "node",
+    "args": ["mock-agent/acp-mock-agent.ts"],
+    "cwd": ".."
+  },
+  "workspace": {
+    "root": "./workspace"
+  },
+  "stateFile": "./state/sessions.json",
+  "trigger": {
+    "conversations": ["demo-dm"],
+    "groupMode": "mention",
+    "mentionPrefixes": ["@ai"]
+  },
+  "permission": {
+    "timeoutMs": 120000,
+    "allowGroupApprovals": false
+  },
+  "output": {
+    "chunkChars": 1500,
+    "queueLimit": 20
+  },
+  "target": {
+    "driver": "mock",
+    "options": {
+      "conversations": [
+        { "id": "demo-dm", "kind": "dm", "title": "Demo" }
+      ]
+    }
+  },
+  "runtimeAi": {
+    "enabled": false
+  }
+}

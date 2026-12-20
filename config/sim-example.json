@@ -1,0 +1,36 @@
+{
+  "agent": {
+    "command": "node",
+    "args": ["mock-agent/acp-mock-agent.ts"],
+    "cwd": ".."
+  },
+  "workspace": {
+    "root": "./workspace-sim"
+  },
+  "stateFile": "./state/sim-sessions.json",
+  "trigger": {
+    "conversations": ["sim-dm"],
+    "groupMode": "mention",
+    "mentionPrefixes": ["@ai"]
+  },
+  "permission": {
+    "timeoutMs": 120000,
+    "allowGroupApprovals": false
+  },
+  "output": {
+    "chunkChars": 1500,
+    "queueLimit": 20
+  },
+  "target": {
+    "driver": "sim-local",
+    "options": {
+      "bridge": {
+        "url": "ws://127.0.0.1:9224",
+        "token": "sim-token"
+      }
+    }
+  },
+  "runtimeAi": {
+    "enabled": false
+  }
+}

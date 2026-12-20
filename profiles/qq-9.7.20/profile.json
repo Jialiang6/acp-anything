@@ -1,0 +1,25 @@
+{
+  "version": "qq-9.7.20.29269",
+  "processName": "QQ",
+  "mainWindowTitle": "QQ",
+  "chatWindowClassName": "TXGuiFoundation",
+  "minChatWidth": 500,
+  "minChatHeight": 400,
+  "regions": {
+    "messages": { "x": 10, "y": 75, "w": 880, "h": 465 },
+    "input": { "x": 10, "y": 615, "w": 760, "h": 115 }
+  },
+  "multiSessionSidebarWidth": 292,
+  "dmConversations": [],
+  "ignorePatterns": [
+    "^(?:(?=.*[/:：年月日])[\\d\\s:：/.\\-年月日]+|\\d{4}\\s*-\\s*\\d{1,2}\\s*-\\s*\\d{1,2})$",
+    "^口\\s*0$",
+    "^关\\s*闭.*$",
+    "^广?\\s*消\\s*息\\s*漫\\s*游$",
+    "^可\\s*查\\s*看\\s*在.*聊\\s*天\\s*记\\s*录.*$"
+  ],
+  "pollIntervalMs": 1500,
+  "approvalTimeoutMs": 120000,
+  "lineJoinGapPx": 30,
+  "ocrLanguage": "zh-Hans"
+}

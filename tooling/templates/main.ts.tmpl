@@ -1,0 +1,16 @@
+import type {
+  BridgeBackend,
+  BridgeBackendFactoryOptions,
+} from "../../bridge/protocol/backend.ts";
+import { GeneratedBackend } from "./backend.ts";
+
+export async function createBridgeBackend(
+  options: BridgeBackendFactoryOptions,
+): Promise<BridgeBackend> {
+  // Extra bridge flags arrive via --<key> <value> (bridge/main.ts).
+  const appUrl = options.flags["app-url"] ?? process.env.{{ENV_PREFIX}}_APP_URL;
+  void appUrl;
+  // Profile-based adapters can validate/load options.profilePath here.
+  void options.profilePath;
+  return new GeneratedBackend();
+}

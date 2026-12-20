@@ -1,0 +1,38 @@
+import type { BridgeBackend } from "../../bridge/protocol/backend.ts";
+import type { BridgeCapabilities } from "../../bridge/protocol/protocol.ts";
+import type { ApprovalPrompt, Conversation, Message } from "../../src/core/types.ts";
+
+// Access layer: {{LAYER}}.
+// Replace each TODO with the target application's real interaction surface:
+// API/protocol client, CDP/JS bridge, accessibility tree, or a pixel kit.
+export class GeneratedBackend implements BridgeBackend {
+  readonly backendId = "{{ID}}";
+  readonly manifestVersion = 1;
+  readonly capabilities: BridgeCapabilities = {
+    approvals: "text",
+    media: false,
+    stableConversationIds: {{STABLE}},
+  };
+
+  async start(_onEvent: (message: Message) => void): Promise<void> {
+    throw new Error("TODO: subscribe to or poll the target app for incoming messages");
+  }
+
+  async stop(): Promise<void> {}
+
+  async listConversations(): Promise<Conversation[]> {
+    throw new Error("TODO: list conversations from the target app");
+  }
+
+  async readMessages(_convId: string, _since?: string): Promise<Message[]> {
+    throw new Error("TODO: read messages using a stable message id cursor");
+  }
+
+  async sendMessage(_convId: string, _text: string): Promise<{ id: string }> {
+    throw new Error("TODO: send a message and return its id");
+  }
+
+  async requestApproval(_convId: string, _prompt: ApprovalPrompt): Promise<string | null> {
+    throw new Error("TODO: surface the approval prompt and wait for the reply");
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "qq-legacy",
+  "manifestVersion": 1,
+  "displayName": "QQ Windows 9.7 legacy",
+  "accessLayer": "pixel-ocr",
+  "platform": "win32",
+  "backend": {
+    "entry": "adapters/qq-legacy/main.ts",
+    "protocolVersion": 1
+  },
+  "driver": {
+    "kind": "bridge-ws"
+  },
+  "profile": {
+    "schema": "adapters/qq-legacy/profile.schema.json"
+  },
+  "capabilities": {
+    "approvals": "text",
+    "media": false,
+    "stableConversationIds": false
+  },
+  "aliases": ["qq"],
+  "conformance": {
+    "harness": "adapters/qq-legacy/conformance.ts"
+  }
+}

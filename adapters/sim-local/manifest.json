@@ -1,0 +1,24 @@
+{
+  "id": "sim-local",
+  "manifestVersion": 1,
+  "displayName": "Local simulated chat app",
+  "accessLayer": "api",
+  "platform": "any",
+  "backend": {
+    "entry": "adapters/sim-local/main.ts",
+    "protocolVersion": 1
+  },
+  "driver": {
+    "kind": "bridge-ws"
+  },
+  "profile": null,
+  "capabilities": {
+    "approvals": "text",
+    "media": false,
+    "stableConversationIds": true
+  },
+  "aliases": ["sim"],
+  "conformance": {
+    "harness": "adapters/sim-local/conformance.ts"
+  }
+}

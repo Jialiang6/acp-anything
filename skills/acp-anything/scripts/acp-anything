@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="${ACP_ANYTHING_HOME:-$(pwd)}"
+if [ ! -f "$root/package.json" ]; then
+  echo "acp-anything: run from the acp-anything repo root or set ACP_ANYTHING_HOME" >&2
+  exit 1
+fi
+
+sub="${1:-}"
+if [ $# -gt 0 ]; then shift; fi
+case "$sub" in
+  targets) exec npm --prefix "$root" run targets -- "$@" ;;
+  doctor) exec npm --prefix "$root" run doctor -- "$@" ;;
+  conformance) exec npm --prefix "$root" run conformance -- "$@" ;;
+  new-target) exec npm --prefix "$root" run new:target -- "$@" ;;
+  skill-install) exec npm --prefix "$root" run skill:install -- "$@" ;;
+  *)
+    echo "Usage: scripts/acp-anything <targets|doctor|conformance|new-target|skill-install> [args...]" >&2
+    exit 1
+    ;;
+esac

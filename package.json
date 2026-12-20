@@ -1,0 +1,32 @@
+{
+  "name": "acp-anything",
+  "version": "0.1.0",
+  "description": "ACP client adapter that bridges arbitrary message-based software to ACP agents",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "test:one": "node --test",
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "bridge": "node bridge/main.ts",
+    "start": "node src/cli.ts",
+    "sim": "node sim/app.ts",
+    "targets": "node tooling/targets.ts",
+    "doctor": "node tooling/doctor.ts",
+    "conformance": "node tooling/conformance.ts",
+    "new:target": "node tooling/new-target.ts",
+    "skill:install": "node tooling/skill-install.ts"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "2.15.0",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/ws": "8.18.2",
+    "typescript": "7.1.2"
+  }
+}

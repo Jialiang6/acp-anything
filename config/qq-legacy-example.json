@@ -1,0 +1,33 @@
+{
+  "agent": {
+    "command": "saluzi",
+    "args": ["--acp"],
+    "dedupeReplayedChunk": true
+  },
+  "workspace": {
+    "root": "./workspace"
+  },
+  "stateFile": "./state/sessions.json",
+  "trigger": {
+    "conversations": ["qq-window-title-or-conv-id"],
+    "groupMode": "mention",
+    "mentionPrefixes": ["@ai"]
+  },
+  "permission": {
+    "timeoutMs": 120000,
+    "allowGroupApprovals": false
+  },
+  "output": {
+    "chunkChars": 1500,
+    "queueLimit": 20
+  },
+  "target": {
+    "driver": "qq-legacy",
+    "options": {
+      "bridge": {
+        "url": "ws://127.0.0.1:9223",
+        "token": "replace-with-a-shared-secret"
+      }
+    }
+  }
+}

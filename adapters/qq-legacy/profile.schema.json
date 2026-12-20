@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "acp-anything target profile",
+  "type": "object",
+  "required": ["regions"],
+  "properties": {
+    "version": { "type": "string" },
+    "processName": { "type": "string", "default": "QQ" },
+    "mainWindowTitle": { "type": "string", "default": "QQ" },
+    "chatWindowClassName": { "type": "string", "default": "TXGuiFoundation" },
+    "minChatWidth": { "type": "number", "minimum": 0, "default": 400 },
+    "minChatHeight": { "type": "number", "minimum": 0, "default": 300 },
+    "regions": {
+      "type": "object",
+      "required": ["messages", "input"],
+      "properties": {
+        "messages": { "$ref": "#/definitions/rect" },
+        "input": { "$ref": "#/definitions/rect" }
+      }
+    },
+    "multiSessionSidebarWidth": { "type": "number", "minimum": 0, "default": 0 },
+    "dmConversations": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "ignorePatterns": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "pollIntervalMs": { "type": "number", "exclusiveMinimum": 0, "default": 1500 },
+    "approvalTimeoutMs": { "type": "number", "exclusiveMinimum": 0, "default": 120000 },
+    "lineJoinGapPx": { "type": "number", "minimum": 0, "default": 30 },
+    "ocrLanguage": { "type": "string", "default": "zh-Hans" }
+  },
+  "definitions": {
+    "rect": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "w": { "type": "number", "exclusiveMinimum": 0 },
+        "h": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    }
+  }
+}
